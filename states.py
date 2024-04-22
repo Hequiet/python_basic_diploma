@@ -1,4 +1,8 @@
+import telebot
+from telebot.handler_backends import State, StatesGroup
+
+
 class UserState(StatesGroup):
-    new_task_title = State()
-    new_task_due_date = State()
-    tasks_make_done = State()
+    base = State()
+    change_city = State()
+    history = State()

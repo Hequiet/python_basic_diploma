@@ -13,5 +13,7 @@ class ModelBase(pw.Model):
 
 
 class History(ModelBase):
-    number = pw.TextField()
-    message = pw.TextField()
+    user_id = pw.TextField()
+    user_name = pw.TextField()
+    request = pw.TextField()
+
