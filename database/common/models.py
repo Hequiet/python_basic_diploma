@@ -17,3 +17,7 @@ class History(ModelBase):
     user_name = pw.TextField()
     request = pw.TextField()
 
+
+if __name__ == "__main__":
+    ModelBase()
+    History()

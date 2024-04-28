@@ -6,6 +6,5 @@ db.create_tables([History])
 
 crud = CRUDInterface()
 
-
-if __name__=="main":
+if __name__ == "main":
     crud()

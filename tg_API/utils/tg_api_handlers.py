@@ -18,6 +18,11 @@ bot = telebot.TeleBot(tg.bot_token.get_secret_value())
 
 @bot.message_handler(commands=['start'])
 def start(message):
+    """
+    Функция работающая по команде /start. Выводит текст и предлагает 3 кнопки для дальнейших действий
+    :param message: сообщение
+    :return: None
+    """
     bot.set_state(message.from_user.id, UserState.base, message.chat.id)
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     btn1 = types.KeyboardButton("/start")
@@ -32,6 +37,12 @@ def start(message):
 
 @bot.message_handler(state=UserState.change_city)
 def city_get(message):
+    """
+    Функция работающая после вызова команды /city. Ищет город, выводит информацию о погоде и запрашивает следующее
+    действие
+    :param message: сообщение
+    :return: None
+    """
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     btn1 = types.KeyboardButton("/start")
     btn2 = types.KeyboardButton("/city")
@@ -51,6 +62,11 @@ def city_get(message):
 
 @bot.message_handler(commands=['help'])
 def help_message(message):
+    """
+    Функция работающая по команде /help. Выводит текст и предлагает команды для дальнейших действий
+    :param message: сообщение
+    :return: None
+    """
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     btn1 = types.KeyboardButton("/start")
     btn2 = types.KeyboardButton("/city")
@@ -65,12 +81,23 @@ def help_message(message):
 
 @bot.message_handler(commands=['city'])
 def city_message(message):
+    """
+    Функция вызывающаяся по команде /city. Предлагает ввести город и меняет статус
+    пользователя на 'статус выбора города'. Перенаправляет в функцию city_get
+    :param message: сообщение
+    :return: None
+    """
     bot.send_message(message.chat.id, 'Выберите город')
     bot.set_state(message.from_user.id, UserState.change_city, message.chat.id)
 
 
 @bot.message_handler(commands=['history'])
 def help_message(message):
+    """
+    Функция работающая по команде /history. Выводит историю из 10 последних запросов
+    :param message: сообщение
+    :return: None
+    """
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     btn1 = types.KeyboardButton("/start")
     btn2 = types.KeyboardButton("/city")
@@ -90,13 +117,24 @@ def help_message(message):
 
 @bot.message_handler(commands=['stop'])
 def stop_messages(message):
+    """
+    Функция работающая по команде /stop. Прощается с пользователем
+    :param message: сообщение
+    :return: None
+    """
     bot.reply_to(message, text='До свидания {0.first_name}!'.format(message.from_user))
 
 
 @bot.message_handler(func=lambda message: True)
 def error_messages(message):
+    """
+    Функция отвечающая на любые сообщения которые не знает
+    :param message: сообщение
+    :return: None
+    """
     text = ['Неизвестная команда', 'Что это значит?', 'Моя твоя не понимать']
     bot.reply_to(message, text=random.choice(text))
+
 
 bot.add_custom_filter(custom_filters.StateFilter(bot))
 
